@@ -9,8 +9,7 @@ using namespace std;
 class Car
 {
 private:
-    //unique_ptr huolehtii siitä, että kun Car olio tuhoutuu, sen omistamat
-    //Wheel ja Engine oliot tuhoutuvat automaattisesti
+    //Unique pointers for the car's engine and four wheels (composition)
     unique_ptr<Engine> objEngine;
     unique_ptr<Wheel> objWheel1;
     unique_ptr<Wheel> objWheel2;
@@ -20,7 +19,6 @@ private:
     string brand;
 
 public:
-    Car(); //default constructor
     Car(string model, string brand);
 
     string getModel() const;
@@ -28,10 +26,7 @@ public:
 
     string getBrand() const;
     void setBrand(const string &newBrand);
-
-    //Aseta metodissa setEngine moottorille ominaisuudet: hevosvoimia=150 ja moottorintilavuus=2.0
     void setEngine();
-    //Aseta metodissa setWheels, kullekin renkaalle ominaisuudet: koko=17 ja tyyppi=kesarengas
     void setWheels();
 
     void printDetails();

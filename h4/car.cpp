@@ -1,13 +1,5 @@
 #include "car.h"
 
-Car::Car() {
-    model = "";
-    brand = "";
-
-    setEngine();
-    setWheels();
-}
-
 Car::Car(string model, string brand) {
     this->model = model;
     this->brand = brand;
@@ -31,6 +23,7 @@ void Car::setEngine()
      objEngine = make_unique<Engine>(150, 2.0);
 }
 
+// Creates four wheels with predefined properties
 void Car::setWheels()
 {
     objWheel1 = make_unique<Wheel>(17, "kesarengas");
@@ -45,6 +38,7 @@ void Car::printDetails()
     cout << "Moottori: "<<objEngine->getHorsepower()<<" hp, "<<objEngine->getDisplacement()<<" L"<<endl;
     for(int i = 0; i < 4; i++){
         cout << "Rengas " << i + 1 << ": "
+             //Select the correct wheel based on i using the ternary operator.
              << (i == 0 ? objWheel1 : i == 1 ? objWheel2 : i == 2 ? objWheel3 : objWheel4)->getSize()
              << " tuumaa, "
              << (i == 0 ? objWheel1 : i == 1 ? objWheel2 : i == 2 ? objWheel3 : objWheel4)->getType()
